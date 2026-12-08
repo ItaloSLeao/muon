@@ -1,0 +1,79 @@
+{
+  "corpus": [
+    {
+      "file_name": "Sistemas_Distribuidos_Tanenbaum.pdf",
+      "type": "pdf",
+      "pages": [
+        "Relogios Logicos de Lamport e Vetoriais: Em sistemas descentralizados sem cristal de tempo global compartilhado, a relacao acontece-antes ordena causalmente mensagens trocadas entre processos independentes.",
+        "Protocolo Raft e Replicacao de Maquina de Estados: O lider eleito numera mandatos consecutivos e somente confirma entradas no log replicado apos receber aceite de um quorum majoritario dos nos, preservando seguranca sob perda de pacotes.",
+        "Falhas Bizantinas e Tolerancia a Intrusoes: Quando componentes podem enviar respostas arbitrarias, contraditorias ou maliciosas, o algoritmo PBFT exige pelo menos 3f + 1 replicas para atingir consenso deterministico."
+      ]
+    },
+    {
+      "file_name": "Guia_Linux_Kernel.pdf",
+      "type": "pdf",
+      "pages": [
+        "Subsistema JBD2 e Journaling no ext4: Transacoes de metadados sao gravadas sequencialmente em um diario circular em disco antes da modificacao definitiva, permitindo replay integro apos desligamento abrupto ou queda eletrica.",
+        "Alocador Slab, Paginacao e OOM Killer: Quando a memoria fisica e o espaco de swap se esgotam sob pressao extrema, o kernel pontua processos ativos por consumo de paginas residentes e encerra o candidato de maior badness.",
+        "Monitoramento de Eventos de Sistema de Arquivos via inotify: Aplicacoes em espaco de usuario registram descritores sobre diretorios para receber notificacoes assincronas imediatas de criacao, alteracao ou remocao de entradas."
+      ]
+    },
+    {
+      "file_name": "Contrato_Aluguel_2026.pdf",
+      "type": "pdf",
+      "pages": [
+        "Clausula Setima — Valor Locaticio e Atualizacao Monetaria: O aluguel mensal pactuado sofrera correcao a cada doze meses com base na variacao positiva acumulada do indice oficial IPCA divulgado pelo IBGE.",
+        "Clausula Decima Primeira — Desocupacao Antecipada e Multa Rescisoria: Caso o inquilino devolva o imovel antes de completar trinta meses de vigencia, pagara indenizacao equivalente a tres alugueis reduzida proporcionalmente ao periodo ja cumprido."
+      ]
+    },
+    {
+      "file_name": "Notas_Arquitetura_Microsservicos.md",
+      "type": "md",
+      "content": "# Arquitetura de Microsservicos\n\n## Teorema CAP e Particoes\n\nDiante de isolamento comunicacional entre sub-redes (Partition Tolerance), bancos de dados distribuidos precisam escolher entre recusar operacoes em sub-clusters minoritarios para garantir linearizabilidade (CP) ou aceitar escritas divergentes priorizando disponibilidade continua (AP).\n\n## Padrao Outbox Transacional\n\nPara evitar inconsistencias duplas entre o commit relacional e a publicacao de eventos no broker Kafka, grava-se a mensagem na tabela outbox dentro da mesma transacao ACID local.\n\n## Circuit Breaker e Resiliencia\n\nO disjuntor interrompe chamadas remotas repetidas para servicos degradados, retornando falha imediata durante a janela aberta para impedir esgotamento em cascata do pool de threads."
+    },
+    {
+      "file_name": "Resumo_Redes_Neurais.md",
+      "type": "md",
+      "content": "# Aprendizado Profundo e Vetores\n\n## Mecanismo de Autoatencao e Transformers\n\nA arquitetura Transformer substitui recorrencia sequencial por matrizes Query, Key e Value ponderadas pelo produto escalar normalizado, capturando dependencias semanticas de longo alcance em paralelo.\n\n## Estabilidade de Gradientes e Conexoes Residuais\n\nAtalhos de identidade (skip connections) somados a LayerNorm impedem o desaparecimento das derivadas durante a retropropagacao em redes muito profundas.\n\n## Quantizacao Int8 em ONNX Runtime\n\nConverter pesos de ponto flutuante de 32 bits para inteiros de 8 bits reduz o consumo de RAM em quatro vezes e acelera inferencia vetorial em instrucoes SIMD AVX2 de processadores comuns sem GPU."
+    },
+    {
+      "file_name": "Planejamento_Semestre.md",
+      "type": "md",
+      "content": "# Planejamento Academico e Pessoal 2026\n\n## Cronograma da Monografia TCC\n\nEntregar prototipo funcional do buscador semantico desktop em Linux ate outubro, incluindo avaliacao experimental de Recall, MRR e latencia no banco SQLite.\n\n## Rotina de Backup Criptografado\n\nSincronizar semanalmente o repositorio de notas pessoais e documentos escaneados com o servidor NAS domestico utilizando snapshots incrementais BorgBackup com chave SSH."
+    }
+  ],
+  "queries": [
+    { "query": "como servidores chegam a acordo sem relógio único global?", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 1 },
+    { "query": "ordenação causal de eventos e mensagens entre máquinas independentes", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 1 },
+    { "query": "confirmação de escrita por maioria de votos no algoritmo de líder", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 2 },
+    { "query": "como manter o log sincronizado mesmo quando a rede perde pacotes?", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 2 },
+    { "query": "quantas réplicas são necessárias quando nós mentem ou agem de forma maliciosa?", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 3 },
+    { "query": "defesa contra servidores traidores enviando dados contraditórios", "expected_file": "Sistemas_Distribuidos_Tanenbaum.pdf", "expected_page": 3 },
+    { "query": "como o sistema de arquivos Linux evita corrupção após falta de luz?", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 1 },
+    { "query": "recuperação de metadados em disco usando registro circular de transações", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 1 },
+    { "query": "o que acontece no sistema operacional quando toda a memória RAM acaba?", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 2 },
+    { "query": "encerramento forçado de programas pesados sob falta crítica de memória", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 2 },
+    { "query": "como detectar automaticamente quando alguém salva ou apaga um arquivo numa pasta?", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 3 },
+    { "query": "escutar modificações de diretórios em tempo real no Linux", "expected_file": "Guia_Linux_Kernel.pdf", "expected_page": 3 },
+    { "query": "qual índice de inflação corrige o preço anual da moradia?", "expected_file": "Contrato_Aluguel_2026.pdf", "expected_page": 1 },
+    { "query": "reajuste periódico a cada ano da mensalidade da locação", "expected_file": "Contrato_Aluguel_2026.pdf", "expected_page": 1 },
+    { "query": "penalidade financeira por sair do apartamento antes do fim do contrato", "expected_file": "Contrato_Aluguel_2026.pdf", "expected_page": 2 },
+    { "query": "cálculo proporcional da indenização ao devolver as chaves antecipadamente", "expected_file": "Contrato_Aluguel_2026.pdf", "expected_page": 2 },
+    { "query": "dilema entre disponibilidade contínua e consistência forte durante corte de rede", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "bloquear gravações em sub-redes isoladas para evitar divergência de dados", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "garantir envio confiável de eventos para fila de mensageria junto com o banco SQL", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "evitar perda de mensagens entre transação local e publicação no Kafka", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "interromper requisições para APIs lentas evitando travamento em efeito dominó", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "proteção contra esgotamento de threads quando um serviço externo cai", "expected_file": "Notas_Arquitetura_Microsservicos.md", "expected_page": null },
+    { "query": "como modelos de linguagem relacionam palavras distantes paralelamente sem RNN?", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "cálculo vetorial de atenção com matrizes de consulta, chave e valor", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "como impedir que o sinal de erro suma ao treinar redes com muitas camadas?", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "atalhos residuais e normalização para estabilizar backpropagation profundo", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "rodar modelos de embedding gastando pouca memória no processador sem placa de vídeo", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "compressão de pesos neurais para 8 bits acelerando execução em CPU", "expected_file": "Resumo_Redes_Neurais.md", "expected_page": null },
+    { "query": "prazo de entrega e métricas de avaliação do trabalho de conclusão de curso", "expected_file": "Planejamento_Semestre.md", "expected_page": null },
+    { "query": "metas acadêmicas de outubro para o software de pesquisa local", "expected_file": "Planejamento_Semestre.md", "expected_page": null },
+    { "query": "cópia de segurança semanal dos arquivos pessoais no servidor doméstico", "expected_file": "Planejamento_Semestre.md", "expected_page": null },
+    { "query": "estratégia de snapshots criptografados via SSH para proteger notas", "expected_file": "Planejamento_Semestre.md", "expected_page": null }
+  ]
+}
