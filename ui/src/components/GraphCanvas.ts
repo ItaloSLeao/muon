@@ -1,7 +1,8 @@
 import ForceGraph, { type LinkObject, type NodeObject } from 'force-graph';
 import type { GraphClusterDTO, GraphDataDTO, GraphNodeDTO } from '../lib/bridge';
 
-export interface CanvasNode extends NodeObject, GraphNodeDTO {
+export interface CanvasNode extends Omit<NodeObject, 'id'>, GraphNodeDTO {
+  id: string;
   x?: number;
   y?: number;
 }
