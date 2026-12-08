@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muon"
+version = "0.4.0"
+description = "Motor de busca semântica e mapa de grafos 100% local e offline para Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "ItaloSLeao", email = "italoleao200656@gmail.com" }
+]
+dependencies = [
+    "pywebview>=5.0",
+    "sqlite-vec>=0.1.6",
+    "fastembed>=0.4.0",
+    "PyMuPDF>=1.24.0",
+    "markdown-it-py>=3.0.0",
+    "watchdog>=4.0.0",
+    "pathspec>=0.12.1",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+muon = "muon.main:main"
+nexo = "muon.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+muon = ["storage/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
