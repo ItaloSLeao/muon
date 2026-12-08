@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Muòn
+GenericName=Busca Semântica Local
+Comment=Motor de busca semântica 100% offline e Mapa de Grafos para documentos locais
+Exec=muon
+Icon=muon
+Terminal=false
+Categories=Utility;Office;Search;
+Keywords=search;semantic;pdf;markdown;graph;sqlite;offline;
+StartupWMClass=Muon
+Actions=QuickSearch;
+
+[Desktop Action QuickSearch]
+Name=Busca Rápida (Quick Search)
+Exec=muon --quick-search
