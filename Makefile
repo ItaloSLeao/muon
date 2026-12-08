@@ -1,7 +1,7 @@
 .PHONY: dev build-ui test eval install-desktop
 
 PYTHON := .venv/bin/python
-PYTEST := .venv/bin/pytest
+PYTEST := $(PYTHON) -m pytest
 
 dev:
 	MUON_DEV_SERVER=http://localhost:5173 $(PYTHON) -m muon.main
