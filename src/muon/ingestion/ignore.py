@@ -81,7 +81,7 @@ class SearchIgnoreMatcher:
             except OSError:
                 continue
 
-        spec = pathspec.PathSpec.from_lines("gitwildmatch", patterns)
+        spec = pathspec.PathSpec.from_lines("gitignore", patterns)
         self._folder_specs[root] = spec
         return spec
 
